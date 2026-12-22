@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.vercel/
+.env*
+*.local
+.impeccable/review/
+.impeccable/temp/
+*.log

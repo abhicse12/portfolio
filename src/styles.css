@@ -1,0 +1,54 @@
+@import "tailwindcss" source(none);
+@import "./sections.css";
+@import "./base.css";
+@import "./design.css";
+
+@source "./";
+
+@font-face {
+  font-family: "Space Grotesk";
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "DM Sans";
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2") format("woff2");
+}
+@theme {
+  --font-sans: 'DM Sans', sans-serif;
+  --font-display: 'Space Grotesk', sans-serif;
+}
+:root {
+  
+  background-color: var(--color-space);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+
+  --gutter: 6vw;
+  --head: 74px;
+  scrollbar-color: var(--light) var(--color-space);
+  scrollbar-width: thin;
+  -webkit-font-smoothing: antialiased;
+}
+body { margin: 0; min-width: 280px; }
+/* Skip offscreen layout on first paint. Resolve all offsets before scroll animations start. */
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.lenis) .section { content-visibility: auto; contain-intrinsic-block-size: auto 850px; }
+  html:not(.lenis) #projects { contain-intrinsic-block-size: auto 1650px; }
+  html:not(.lenis) { scroll-behavior: smooth; }
+}
+body:has(dialog[open]) { overflow: hidden; }
+::selection { background: var(--select); color: var(--color-ink); }
+:focus-visible { outline: 2px solid var(--color-ice); outline-offset: 5px; }
+section:focus { outline: none; }
+a, button { cursor: pointer; transition: color .25s, background-color .25s, border-color .25s; }
+button { font: inherit; }
+svg { flex: none; }
+.wrap { width: min(100% - var(--gutter) * 2, 1300px); margin-inline: auto; }
+.skip { position: fixed; top: 10px; left: 10px; z-index: 50; background: var(--color-panel); padding: 1rem; transform: translateY(-180%); }
+.skip:focus { transform: none; }
+.loader { height: 2px; position: fixed; inset: 0 0 auto; z-index: 100; background: var(--light); transform-origin: left; animation: load .76s both; }
+@keyframes load { 0% { transform: scaleX(0); } 78% { transform: scaleX(1); } 100% { opacity: 0; } }
